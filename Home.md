@@ -19,3 +19,20 @@ arduino-cli board list --fqbn arduino:renesas_uno:unor4wifi
 ```bash
 arduino-cli upload --fqbn arduino:renesas_uno:unor4wifi -i /path/to/blastic-scale-*.bin -p $PORT
 ```
+
+Please do remember that you may need to update the [USB bridge firmware](https://github.com/arduino/uno-r4-wifi-usb-bridge/) of your board, with [this](https://support.arduino.cc/hc/en-us/articles/16379769332892-Restore-the-USB-connectivity-firmware-on-UNO-R4-WiFi-with-espflash) suggested procedure.
+
+# First boot of the scale
+
+Once you have assembled and flashed the scale, you should set some necessary configuration parameters on the device. All the configuration is currently handled via the [command line interface](https://github.com/pisto/blastic-scale/wiki/Command-line-interface). In order, you should:
+
+- plug the USB cable to the scale and your laptop
+- start the serial monitor (see [instructions](https://github.com/pisto/blastic-scale/wiki/Command-line-interface))
+- reset the device via the hardware reset button: you should observe the boot log on the serial monitor
+- configure your device:
+  - scale: first set the mode (`scale::mode`), then tare (`scale::tare`), then place a known weight on the scale, and calibrate it (`scale::calibrate [known weight]`)
+  - set the wifi parameters (`wifi::ssid` and `wifi::password`) and test the connection (`wifi::connect`)
+  - set the collection point name (`submit::collectionPoint`)
+- save the configuration (`eeprom::save`).
+
+Once you have walked through the above list, it is safe to unplug or otherwise power down the scale. The battery may also be used now as a power source, without risk of loding your configuration.
