@@ -6,3 +6,13 @@ After placing your plastic on the scale, and after the reading has stabilized, y
 
 The submission procedure gives limited diagnostics on the LCD in case of failures (wifi connection error or others). For debugging failures, it is suggested to attach the device to the USB cable and observe the serial console outputs during a failed upload.
 
+## Weight encoding
+
+Since the LCD can only show 3 digits, the position of the decimal point is encoded in a particular way to ensure the readability of the LCD screen.
+
+Of each measure, only the three first most significant digits are shown. As an exception, the scale shows the single digit "0" if the weight is below the submission threshold (see `submit::threshold`).
+
+For the purpose of showing the decimal point or the magnitude of a large reading, there are three cases, depending on the order (= power of 10) of the reading:
+- -1 <= order =< 2 (.100 <= reading < 1000): show the decimal point as expected, between digits (the dot is not shown for readings between 100 and 999, but it is shown on the left for readings between .100 and .999)
+- order < -1 (reading < .100): place to the bottom left x dots, where x is the number of zeroes counting from units. For example, "127" with 3 dots to the left means 0.00127
+- order > 2 (reading > 1000): place to the bottom right x dots, where x is the number of additional zeroes to the right. For example, "387" with 1 dots to the right means 3870.
