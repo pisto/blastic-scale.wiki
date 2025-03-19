@@ -57,7 +57,7 @@ wifi::connect                                   # test the connection
 - set the collection point and person names:
 ```
 set config.submit.collectionPoint $place
-set config.submit.collectorName $place
+set config.submit.collectorName $name
 ```
 - save the configuration in eeprom:
 ```
