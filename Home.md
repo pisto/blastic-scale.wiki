@@ -6,6 +6,17 @@ This repository contains the firmware for the [UNO R4 WiFi](https://docs.arduino
 
 The scale has a display that shows the current weight. Using the capacitive buttons on the board, the user can measure the weight, then select the plastic type, and finally initiate the upload of the measurement to a Google Form provided by Precious Plastic.
 
+## Features
+
+- WiFi upload of measurements to the official Precious Plastic Google form, and optionally to an user-defined cloned Google form
+- data logging on SD card; the SD card can be plugged/unplugged at any time (except when data is logged, do not move it if a yellow led is lit on the board)
+- minimal user interface on the on-board LED matrix, 4-buttons input (OK, NEXT/PREVIOUS, BACK)
+- automatic real time clock synchronization via NTP (when network is available)
+- configuration persistence both on the board itself (eeprom) or the SD card
+  - firmware updates do not require a reconfiguration (guaranteed when using eeprom, best-effort when using the SD card)
+- serial interface for configuration, debugging and development
+- several debugging tools (look into the [scripts](./scripts/) folder).
+
 ## Flashing the release
 
 If you do not want to setup a development environment (VScode + PlatformIO plugin), you should:
@@ -24,15 +35,28 @@ Please do remember that you may need to update the [USB bridge firmware](https:/
 
 # First boot of the scale
 
-Once you have assembled and flashed the scale, you should set some necessary configuration parameters on the device. All the configuration is currently handled via the [command line interface](https://github.com/pisto/blastic-scale/wiki/Command-line-interface). In order, you should:
+Once you have assembled and flashed the scale, you should set some necessary configuration parameters on the device. All the configuration is currently handled via the [command line interface](https://github.com/pisto/blastic-scale/wiki/Command-line-interface), which is accessible both via the USB cable and a monitor interface, or via a file in the SD card.
+
+In order, you should:
 
 - plug the USB cable to the scale and your laptop
+- flash the firmware (see above)
 - start the serial monitor (see [instructions](https://github.com/pisto/blastic-scale/wiki/Command-line-interface))
-- reset the device via the hardware reset button: you should observe the boot log on the serial monitor
-- configure your device:
-  - scale: first set the mode (`scale::mode`), then tare (`scale::tare`), then place a known weight on the scale, and calibrate it (`scale::calibrate [known weight]`)
-  - set the wifi parameters (`wifi::ssid` and `wifi::password`) and test the connection (`wifi::connect`)
-  - set the collection point name (`submit::collectionPoint`)
-- save the configuration (`eeprom::save`).
+- reset the device via the hardware reset button: you should observe the boot log on the serial monitor, and the raw read of the initial automatic tare
+- the scale will show on display that it is **uncalibrated**. Follow these steps to tare the device:
+  - take a know weight `$weight` in _**kilograms**_, place it on the scale
+  - run the command `scale::calibrate $weight`
+- setup the WiFi connection:
+```
+set config.wifi.ssid $your_network_name
+set config.wifi.password $your_password         # if the network is open, skip this command
+wifi::connect                                   # test the connection
+```
+- set the collection point and person names:
+```
+set config.submit.collectionPoint $place
+set config.submit.collectorName $place
+```
+- save the configuration in eeprom: `eeprom::save`.
 
-Once you have walked through the above list, it is safe to unplug or otherwise power down the scale. The battery may also be used now as a power source, without risk of loding your configuration.
+Once you have walked through the above list, it is safe to unplug or otherwise power down the scale. The battery may also be used now as a power source, without risk of losing your configuration.
