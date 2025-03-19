@@ -14,5 +14,5 @@ Of each measure, only the three first most significant digits are shown. As an e
 
 For the purpose of showing the decimal point or the magnitude of a large reading, there are three cases, depending on the order (= power of 10) of the scale sensor reading:
 - -1 <= order =< 2 (.100 <= reading < 1000): show the decimal point as expected, between digits (the dot is not shown for readings between 100 and 999, but it is shown on the left for readings between .100 and .999). All readings in this range need no transformation to get the actual weight value
-- order < -1 (reading < .100): place to the bottom left x dots, where x is the number of zeroes counting from units. For example, "127" with 3 dots to the left means 0.00127
-- order > 2 (reading > 1000): place to the bottom right x dots, where x is the number of additional zeroes to the right. For example, "387" with 1 dots to the right means 3870.
+- order < -1 (reading < .100): place to the bottom left x dots, where x is the number of zeroes counting from units. For example, "...127" with 3 dots to the left means 0.00127
+- order > 2 (reading > 1000): place to the bottom right x dots, where x is the number of additional zeroes to the right. For example, "387." with 1 dots to the right means 3870.
