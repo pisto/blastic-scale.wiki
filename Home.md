@@ -60,6 +60,8 @@ set config.submit.collectionPoint $place
 set config.submit.collectorName $place
 ```
 - save the configuration in eeprom:
-```eeprom::save```
+```
+eeprom::save
+```
 
 Once you have walked through the above list, it is safe to unplug or otherwise power down the scale. The battery may also be used now as a power source, without risk of losing your configuration.
