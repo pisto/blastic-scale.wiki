@@ -42,8 +42,10 @@ In order, you should:
 - plug the USB cable to the scale and your laptop
 - flash the firmware (see above)
 - start the serial monitor (see [instructions](https://github.com/pisto/blastic-scale/wiki/Command-line-interface))
-- reset the device via the hardware reset button: you should observe the boot log on the serial monitor, and the raw read of the initial automatic tare
-- the scale will show on display that it is **uncalibrated**. Follow these steps to tare the device:
+- reset the device via the hardware reset button
+  - you should observe the boot log on the serial monitor
+  - <ins>note that after each reset the scale tares itself on the currently detected weight</ins>: after completing the following initial configuration, it is ok to just tare the scale by pressing the reset button
+- the scale will show on display that it is **uncalibrated**. Follow these steps to calibrate the device:
   - take a know weight `$weight` in _**kilograms**_, place it on the scale
   - run the command `scale::calibrate $weight`
 - setup the WiFi connection:
@@ -57,6 +59,7 @@ wifi::connect                                   # test the connection
 set config.submit.collectionPoint $place
 set config.submit.collectorName $place
 ```
-- save the configuration in eeprom: `eeprom::save`.
+- save the configuration in eeprom:
+```eeprom::save```
 
 Once you have walked through the above list, it is safe to unplug or otherwise power down the scale. The battery may also be used now as a power source, without risk of losing your configuration.
