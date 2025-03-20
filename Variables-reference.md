@@ -11,6 +11,8 @@ set config.wifi.password mypassword
 set config.wifi.password  mypassword
 ```
 
+bool-typed variables take a numeric argument 0/1 (false/true).
+
 Validation is basic: for example, there is no check for overlapping usage of digital pins.
 
 Most configurations are applied on the fly, while others require a specific reload command or a board reset:
